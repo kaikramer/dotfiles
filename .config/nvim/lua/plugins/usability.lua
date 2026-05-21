@@ -1,11 +1,13 @@
 return {
     {
-        "simrat39/symbols-outline.nvim",
+        "hedyhli/outline.nvim",
         config = function()
-            require("symbols-outline").setup {
-                autofold_depth = 0
+            require("outline").setup {
+                symbols = {
+                    filter = { 'Function' }
+                }
             }
-            vim.keymap.set('n', '<leader>o', ":SymbolsOutline<CR>", { noremap = true })
+            vim.keymap.set('n', '<leader>o', "<cmd>Outline<CR>", { noremap = true })
         end
     },
     {

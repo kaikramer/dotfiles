@@ -21,7 +21,7 @@ return {
         lualine_a = { { 'mode', fmt = function(res) return res:sub(1,1) end } },
         lualine_b = { },
         lualine_c = { 'branch', 'diff', 'diagnostics', { 'filename', shorting_target = 40, path = 3 } }, -- show full path
-        lualine_x = { {'fileformat', symbols = { unix = 'lf', dos = 'cr+lf', mac = '' } }, 'encoding', 'filetype' },
+        lualine_x = { {'fileformat', symbols = { unix = 'LF', dos = 'CR+LF', mac = '' } }, { 'encoding', fmt = function(enc) return string.upper(enc) end }, 'filetype' },
         lualine_y = { 'location' },
         lualine_z = { 'progress' }
       },

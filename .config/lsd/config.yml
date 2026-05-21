@@ -38,7 +38,7 @@ color:
 # When "classic" is set, this is set to "date".
 # Possible values: date, locale, relative, '+<date_format>'
 # `date_format` will be a `strftime` formatted value. e.g. `date: '+%d %b %y %X'` will give you a date like this: 17 Jun 21 20:14:55
-date: "+%d %b %Y"
+date: "+%d %b %Y %H:%M:%S"
 
 # == Dereference ==
 # Whether to dereference symbolic links.
