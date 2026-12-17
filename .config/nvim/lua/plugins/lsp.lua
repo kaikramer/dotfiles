@@ -6,8 +6,8 @@ return {
             "williamboman/mason-lspconfig.nvim",
             {
                 "j-hui/fidget.nvim",
-                tag = "legacy",
                 event = "LspAttach",
+                opts = {},
             },
             {
                 "folke/lazydev.nvim",
@@ -40,6 +40,14 @@ return {
                     --
                     -- See :h blink-cmp-config-keymap for defining your own keymap
                     keymap = { preset = 'enter' },
+
+                    cmdline = {
+                        keymap = {
+                            ['<Up>'] = { 'select_prev', 'fallback' },
+                            ['<Down>'] = { 'select_next', 'fallback' },
+                            ['<Right>'] = { 'accept', 'fallback' },
+                        },
+                    },
 
                     completion = {
                         -- Disable auto brackets
@@ -78,9 +86,6 @@ return {
         config = function()
             require("mason").setup()
             require("mason-lspconfig").setup()
-
-            -- Turn on lsp status information
-            require('fidget').setup()
 
             -- See :help vim.diagnostic.Opts
             vim.diagnostic.config {

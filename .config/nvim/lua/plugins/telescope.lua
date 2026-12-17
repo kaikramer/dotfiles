@@ -1,7 +1,10 @@
 return {
     {
         "nvim-telescope/telescope.nvim",
-        dependencies = { 'nvim-lua/plenary.nvim' },
+        dependencies = {
+            'nvim-lua/plenary.nvim',
+            { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
+        },
         config = function()
             require('telescope').setup {
                 defaults = {
@@ -13,9 +16,13 @@ return {
                     }
                 }
             }
+            require('telescope').load_extension('fzf')
 
             vim.keymap.set('n', '<leader>fb', require('telescope.builtin').buffers, { desc = "Buffers", noremap = true })
             vim.keymap.set('n', '<leader>fc', require('telescope.builtin').commands, { desc = "Commands", noremap = true })
+            vim.keymap.set('n', '<leader>fd', function()
+                require('telescope.builtin').lsp_document_symbols({ symbols = { "method" } })
+            end, { desc = "Document symbols", noremap = true })
             vim.keymap.set('n', '<leader>ff', require('telescope.builtin').find_files, { desc = "Find files", noremap = true })
             vim.keymap.set('n', '<leader>fg', require('telescope.builtin').live_grep, { desc = "Grep", noremap = true })
             vim.keymap.set('n', '<leader>fh', require('telescope.builtin').help_tags, { desc = "Help", noremap = true })

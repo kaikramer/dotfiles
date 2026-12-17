@@ -27,18 +27,18 @@ vim.o.timeoutlen = 300                  -- decrease wait time for a mapped seque
 vim.o.winborder = 'rounded'             -- use rounded borders for all floating windows
 
 -- this reduces startup time but requires xsel
-vim.g.clipboard = {
- name = "xsel",
- copy = {
-  ["+"] = "xsel --nodetach -i -b",
-  ["*"] = "xsel --nodetach -i -p",
- },
- paste = {
-  ["+"] = "xsel  -o -b",
-  ["*"] = "xsel  -o -b",
- },
- cache_enabled = 1,
-}
+-- vim.g.clipboard = {
+--  name = "xsel",
+--  copy = {
+--   ["+"] = "xsel --nodetach -i -b",
+--   ["*"] = "xsel --nodetach -i -p",
+--  },
+--  paste = {
+--   ["+"] = "xsel  -o -b",
+--   ["*"] = "xsel  -o -b",
+--  },
+--  cache_enabled = 1,
+-- }
 vim.o.clipboard = "unnamedplus"
 
 -- vim.cmd[[colorscheme tokyonight-storm]]
@@ -47,12 +47,6 @@ vim.o.clipboard = "unnamedplus"
 vim.o.wildmenu = true
 vim.o.wildmode = "longest:full,full"    -- first tab will complete to longest string and show the the match list, second tab will complete to first full match
 vim.o.wildoptions = "pum"
-vim.cmd([[ " remap arrow keys in pum so I can keep my sanity
-cnoremap <expr> <Up>    pumvisible() ? "\<Left>"  : "\<Up>"
-cnoremap <expr> <Down>  pumvisible() ? "\<Right>" : "\<Down>"
-cnoremap <expr> <Left>  pumvisible() ? "\<Up>"    : "\<Left>"
-cnoremap <expr> <Right> pumvisible() ? "\<Down>"  : "\<Right>"
-]])
 
 -- make backspace behave as in most other programs
 vim.o.backspace = 'indent,eol,start'
@@ -62,7 +56,7 @@ vim.keymap.set('n', '<Del>', '"_x', { noremap = true })
 
 -- line numbers
 vim.o.number = true
-vim.o.relativenumber = true
+vim.o.relativenumber = false
 vim.o.numberwidth = 4
 vim.cmd([[ highlight clear SignColumn ]])
 
@@ -106,4 +100,3 @@ vim.cmd([[autocmd mygroup Filetype markdown setlocal tabstop=2 softtabstop=2 shi
 
 -- when file is not readable or writable, automatically use suda
 vim.cmd([[ let g:suda_smart_edit = 1 ]])
-

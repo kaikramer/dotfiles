@@ -2,10 +2,10 @@ if status is-interactive
     set -U fish_greeting ""
 
     alias ls="lsd"
-    alias la="LC_COLLATE=C ls -la"
+    # alias la="LC_COLLATE=C ls -la"
     alias vi="nvim"
     alias fd="fd --hidden --no-ignore "
-    alias cat="batcat -p -P"
+    alias cat="bat -p -P"
     alias exa="exa -la --git"
 
     abbr vifi 'vi ~/.config/fish/config.fish'
@@ -35,6 +35,8 @@ if status is-interactive
     abbr gss 'git-forgit stash_show'
     abbr gsp 'git-forgit stash_push'
 
+    set -gx FORGIT_PREVIEW_PAGER "delta --color-only"
+
     set -gx EDITOR nvim
 
     # use Linux colors for ls on macOS
@@ -57,7 +59,7 @@ if status is-interactive
 
     # ssh completion with fzf
     function fssh -d "Fuzzy-find ssh host and ssh into it"
-        rg --ignore-case '^host [^*]' ~/.ssh/config | cut -d ' ' -f 2- --output-delimiter=\n | sort | uniq -u | fzf | read -l result; and commandline "ssh $result"
+        rg --ignore-case '^host [^*]' ~/.ssh/config | gcut -d ' ' -f 2- --output-delimiter=\n | sort | uniq -u | fzf | read -l result; and commandline "ssh $result"
         commandline -f execute
     end
     bind \cs fssh
@@ -84,22 +86,13 @@ if status is-interactive
         git checkout $(echo "$branch" | sed "s/.* //" | sed "s#remotes/[^/]*/##")
     end
 
-    function mc
-        set MC_USER (whoami)
-        set MC_PWD_FILE (mktemp -u -t mc-$MC_USER.pwd.XXXXX)
-        /usr/bin/mc -P "$MC_PWD_FILE" $argv
-
-        if test -r "$MC_PWD_FILE"
-            set MC_PWD (cat "$MC_PWD_FILE")
-            if test -n "$MC_PWD" -a "$MC_PWD" != "$PWD" -a -d "$MC_PWD"
-                cd "$MC_PWD"
-            end
-            set -e MC_PWD
+    function y
+        set tmp (mktemp -t "yazi-cwd.XXXXXX")
+        yazi $argv --cwd-file="$tmp"
+        if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
+            builtin cd -- "$cwd"
         end
-
-        rm -f "$MC_PWD_FILE"
-        set -e MC_PWD_FILE
-        set -e MC_USER
+        rm -f -- "$tmp"
     end
 
     if test -e ~/.work.fish; source ~/.work.fish; end
